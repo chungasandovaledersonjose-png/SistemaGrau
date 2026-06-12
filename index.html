@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grau Logistica Express - Registro</title>
+    <style>
+        /* Variables de Color - Modo Claro (Por defecto) */
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-container: #ffffff;
+            --text-main: #333333;
+            --text-version: #888888;
+        }
+
+        /* Variables de Color - Modo Oscuro */
+        body.dark-mode {
+            --bg-body: #121212;
+            --bg-container: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-version: #aaaaaa;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Contenedor principal para móvil */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-container);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Interruptor de modo oscuro */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .theme-icon {
+            font-size: 0.9rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #0056b3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Logo / Imagen superior (más pequeña y compacta) */
+        .logo-container {
+            margin-bottom: 20px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            max-width: 120px; /* Reducido para que no se vea gigante ni ocupe mucho espacio */
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px; /* Suaviza los bordes */
+        }
+
+        /* Título */
+        h1 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Contenedor de botones */
+        .menu-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Estilo de los botones */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 18px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #0056b3;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Variantes de colores para distinguir funciones */
+        .btn-entrada {
+            background-color: #28a745;
+        }
+        .btn-entrada:hover {
+            background-color: #218838;
+        }
+
+        .btn-salida {
+            background-color: #dc3545;
+        }
+        .btn-salida:hover {
+            background-color: #bd2130;
+        }
+
+        .btn-reporte {
+            background-color: #17a2b8;
+        }
+        .btn-reporte:hover {
+            background-color: #138496;
+        }
+
+        /* Iconos simples usando emojis */
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        /* Texto de versión */
+        .version-info {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-version);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="theme-switch-wrapper">
+            <span class="theme-icon">☀️</span>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+            <span class="theme-icon">🌙</span>
+        </div>
+
+        <div class="logo-container">
+            <img src="https://media.licdn.com/dms/image/v2/C560BAQG1hVN-g5PwQA/company-logo_200_200/company-logo_200_200/0/1634253849153/grau_logstica_express_logo?e=2147483647&v=beta&t=HxdVOEhsXAvDB9mBV4DwcnzUqogvIXTLaqsRBQ-mPKg" alt="Logo Grau Logistica Express">
+        </div>
+
+        <h1>Control de personal y Envases</h1>
+
+        <div class="menu-buttons">
+            <a href="https://forms.gle/sxkqxmM4quSrJK787" class="btn btn-entrada">
+                <span class="icon">📥</span> Registrar Entrada
+            </a>
+            <a href="https://forms.gle/sxkqxmM4quSrJK787" class="btn btn-salida">
+                <span class="icon">📤</span> Registrar Salida
+            </a>
+            <a href="reporte-cilindros.html" class="btn btn-reporte">
+                <span class="icon">📋</span> Reporte de Cilindros
+            </a>
+        </div>
+
+        <div class="version-info">versión-01 - 2026</div>
+    </div>
+
+    <script>
+        // Funcionalidad para alternar el modo oscuro
+        const toggleSwitch = document.querySelector('#theme-toggle');
+        
+        toggleSwitch.addEventListener('change', function(e) {
+            if (e.target.checked) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }    
+        });
+    </script>
+</body>
+</html>
